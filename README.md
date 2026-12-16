@@ -1,130 +1,84 @@
-# Insurance_claim
-# 🏥 Insurance Claim Approval Prediction
+# Insurance Claim Approval Prediction
 
-A Machine Learning project that predicts whether an insurance claim will be **approved or rejected** based on information such as the claimant's age, claim amount, and accident type.
+An educational classification project comparing Decision Tree and Random Forest models using the repository's tabular insurance-claim dataset.
 
-The project compares **Decision Tree** and **Random Forest** classification algorithms and evaluates their performance using accuracy, classification reports, confusion matrix, ROC curve, and feature importance.
+> **Important:** This dataset is illustrative and the model is not validated for underwriting, claim handling, or customer decisions. Do not use predictions to approve or reject real claims.
 
----
+## Dataset
 
-## 📌 Project Overview
+`insurance_claim_approval.csv` contains 1,000 rows and five columns:
 
-Insurance companies receive a large number of claims and need efficient ways to assess them.
-
-This project uses Machine Learning to predict the approval status of an insurance claim.
-
-### Input Features
-
-- **Age** – Age of the claimant
-- **Claim Amount** – Amount requested in the insurance claim
-- **Accident Type** – Type of accident (`car`, `home`, `workplace`)
-
-### Target
-
-- **Approved**
-  - `1` → Claim Approved
-  - `0` → Claim Rejected
-
----
-
-## 🎯 Objectives
-
-- Analyze insurance claim data
-- Perform basic data exploration and visualization
-- Handle categorical data using Label Encoding
-- Train classification models
-- Compare Decision Tree and Random Forest performance
-- Evaluate the best-performing model
-- Identify important features affecting claim approval
-
----
-
-## 📂 Dataset
-
-The dataset contains **1,000 insurance claim records** and 5 columns.
-
-| Column | Description |
+| Column | Meaning |
 |---|---|
-| `claim_id` | Unique ID of the insurance claim |
-| `age` | Age of the claimant |
-| `claim_amount` | Amount requested in the claim |
-| `accident_type` | Type of accident |
-| `approved` | Target variable indicating approval status |
+| `claim_id` | Claim identifier; excluded from features |
+| `age` | Numeric feature |
+| `claim_amount` | Numeric feature |
+| `accident_type` | Categorical feature |
+| `approved` | Target: 1 approved, 0 rejected |
 
-### Accident Types
+The checked-in data has 1,000 records, 507 positive labels and 493 negative labels. The audit found no missing values, duplicated rows or duplicated IDs. Validation runs again before each training session.
 
-- Car
-- Home
-- Workplace
+Only age, claim amount and accident type are available as predictors. Important real-world context such as policy wording, coverage, exclusions, liability, supporting evidence, documentation and fraud review is not included. This is a machine-learning demonstration, not a complete claim assessment system.
 
-The dataset contains:
+## Project files
 
-- **1,000 records**
-- **507 approved claims**
-- **493 rejected claims**
+- `1.py` — command-line training, evaluation and prediction.
+- `Insurance_Claim_Approval_Prediction.ipynb` — exploratory notebook.
+- `insurance_claim_approval.csv` — dataset.
+- `requirements.txt` — Python dependencies.
+- `.gitignore` — excludes local environments and generated model files.
 
----
+## Setup (Windows PowerShell)
 
-## 🛠️ Technologies Used
+```powershell
+git clone https://github.com/sanjay-balaji-g/Insurance_claim.git
+cd Insurance_claim
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+## Train and evaluate
 
----
+```powershell
+python 1.py train
+```
 
-## 🤖 Machine Learning Models
+The script validates the CSV, creates a stratified 80/20 split, fits preprocessing only on training data, compares Decision Tree and Random Forest, and selects the model with the higher test ROC-AUC.
 
-Two classification algorithms were implemented:
+Generated local files:
+- `insurance_claim_model.joblib` — fitted pipeline and model metadata.
+- `model_metrics.json` — accuracy, ROC-AUC, confusion matrix and classification report.
 
-### 1. Decision Tree Classifier
+## Predict an example
 
-A Decision Tree is used to make predictions by splitting the data based on feature values.
+Train first, then:
 
-**Accuracy: 63%**
+```powershell
+python 1.py predict --age 42 --claim-amount 12500 --accident-type car
+```
 
-### 2. Random Forest Classifier
+The prediction is a model estimate, not a real insurance decision.
 
-Random Forest combines multiple decision trees to improve prediction performance and reduce overfitting.
+## Notebook
 
-**Accuracy: 68.5%**
+```powershell
+jupyter notebook Insurance_Claim_Approval_Prediction.ipynb
+```
 
-### Model Comparison
+## Methodology
 
-| Model | Accuracy |
-|---|---:|
-| Decision Tree | 63.0% |
-| Random Forest | **68.5%** |
+- One-hot encode accident type rather than assigning an artificial numeric order.
+- Use a scikit-learn Pipeline to prevent preprocessing leakage.
+- Validate columns, target values, age and claim amount.
+- Use stratified splitting and reproducible random seeds.
+- Compare accuracy and ROC-AUC, and report confusion matrices and classification reports.
 
-Based on the test results, **Random Forest performed better** than the Decision Tree model.
+## Further work
 
----
+Use a larger, representative and properly governed dataset; add justified policy and claim context; apply cross-validation and probability calibration; and evaluate model errors and fairness before any real deployment.
 
-## 🔄 Project Workflow
+## Author
 
-```text
-Dataset
-   ↓
-Data Loading
-   ↓
-Data Exploration
-   ↓
-Data Cleaning
-   ↓
-Data Visualization
-   ↓
-Label Encoding
-   ↓
-Train-Test Split
-   ↓
-Model Training
-   ↓
-Decision Tree + Random Forest
-   ↓
-Model Evaluation
-   ↓
-Prediction
+Sanjay Balaji
