@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.ipynb_checkpoints/
+insurance_claim_model.joblib
+model_metrics.json
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
